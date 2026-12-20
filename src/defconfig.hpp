@@ -12,6 +12,15 @@
     #define SB_SVITLOBOT_KEY "XXXX" // put your key here instead of XXXX
 #endif
 
+#ifndef SB_UPTIME_API
+    #define SB_UPTIME_API "https://uptime.chornous.dev/api/push/"
+#endif
+
+// Replace 0 with 1 to enable hardcoded Uptime Kuma push key
+#if 0
+    #define SB_UPTIME_KEY "XXXX" // put your key here instead of XXXX
+#endif
+
 // Replace 0 below with 1 to hardcode wifi credentials
 // When WiFi credentials are hardcoded, the device will not enter SmartConfig mode
 #if 0

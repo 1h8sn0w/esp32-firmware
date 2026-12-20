@@ -6,6 +6,12 @@ This is the firmware for the simple mains sensor, built using ESP32-C3 Super Min
 It integrates with https://svitlobot.in.ua/ - a free volunteer project for electricity state monitoring. 
 The device sends a ping to Svitlobot Service every minute. When mains goes off, the device stops sending ping, thus Svitlobot detects power outages after some time.
 
+### Uptime Kuma
+
+Optionally, the device can also send heartbeats to a "Push" monitor in [Uptime Kuma](https://github.com/louislam/uptime-kuma).
+Set the push key in the web installer or with ``SB_UPTIME_KEY`` at build time. The server address is set at build time with ``SB_UPTIME_API``.
+Uptime Kuma pushes run independently: if that server is down, Svitlobot pings keep going as usual.
+
 ## How to use it?
 
 1. Buy a ESP32-C3 Super Mini board.
