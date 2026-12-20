@@ -20,6 +20,7 @@
 #include "sb_config.hpp"
 #include "sb_wireless.hpp"
 #include "sb_state_sender.hpp"
+#include "sb_uptime.hpp"
 #include "sb_web_server.hpp"
 
 #ifdef USE_LED_STRIP
@@ -226,6 +227,7 @@ extern "C" void app_main()
     sb_sender_init();
 
     xTaskCreate(app_task, "app_task", 4096, NULL, 3, NULL);
+    sb_uptime_start();
     xTaskCreate(temperature_sensor_reading_task, "temperature", 4096, NULL, 3, NULL);
     xTaskCreate(rssi_measurement_task, "rssi", 4096, NULL, 3, NULL);
 

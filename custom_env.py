@@ -21,6 +21,8 @@ try:
     wifi_ssid = os.environ.get('SB_WIFI_SSID')
     wifi_password = os.environ.get('SB_WIFI_PWD')
     ping_target = os.environ.get('SB_PING_TARGET')
+    uptime_api = os.environ.get('SB_UPTIME_API')
+    uptime_key = os.environ.get('SB_UPTIME_KEY')
 
     if smartconfig_key and len(smartconfig_key) != SMARTCONFIG_KEY_LEN:
         raise RuntimeError('Invalid SmartConfig key. Must be 16 characters long')
@@ -33,6 +35,8 @@ try:
         f.write(f'#define SB_WIFI_SSID "{wifi_ssid}"\n') if wifi_ssid else None
         f.write(f'#define SB_WIFI_PWD "{wifi_password}"\n') if wifi_password else None
         f.write(f'#define SB_PING_TARGET "{ping_target}"\n') if ping_target else None
+        f.write(f'#define SB_UPTIME_API "{uptime_api}"\n') if uptime_api else None
+        f.write(f'#define SB_UPTIME_KEY "{uptime_key}"\n') if uptime_key else None
         f.write('\n')
     platform = env.PioPlatform()
     board = env.BoardConfig()

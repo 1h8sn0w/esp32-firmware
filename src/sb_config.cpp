@@ -3,6 +3,7 @@
 #include "nvs_flash.h"
 
 const char* sb_config::KEY = "key";
+const char* sb_config::UPTIME_KEY = "uptime_key";
 static const char *LOG_TAG = "sb_config";
 static const char nvs_namespace[] = "sb_cfg";
 static nvs_handle_t s_nvs_handle = NULL;

@@ -5,6 +5,7 @@
 
 namespace sb_config {
     extern const char* KEY;
+    extern const char* UPTIME_KEY;
 }
 
 esp_err_t sb_config_init(void);
